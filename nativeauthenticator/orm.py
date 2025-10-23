@@ -17,7 +17,12 @@ class UserInfo(Base):
     def find(cls, db, username):
         """Find a user info record by name.
         Returns None if not found"""
-        return db.query(cls).filter(cls.username == username).first()
+        for record in db:
+            if hasattr(record, 'username') and record.username == username:
+                return record
+            elif isinstance(record, dict) and record.get('username') == username:
+                return record
+        return None
 
     def is_valid_password(self, password):
         """Checks if a password passed matches the
