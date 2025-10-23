@@ -40,11 +40,8 @@ class NativeAuthenticator(Authenticator):
 
     @gen.coroutine
     def authenticate(self, handler, data):
-        user = UserInfo.find(self.db, data['username'])
-        if not user:
-            return
-        if user.is_authorized and user.is_valid_password(data['password']):
-            return data['username']
+        """TODO: Implement this function"""
+        pass
 
     def is_password_common(self, password):
         common_credentials_file = os.path.join(
