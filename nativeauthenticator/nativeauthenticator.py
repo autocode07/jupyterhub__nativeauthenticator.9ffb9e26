@@ -40,7 +40,6 @@ class NativeAuthenticator(Authenticator):
 
     @gen.coroutine
     def authenticate(self, handler, data):
-        user = UserInfo.find(self.db, data['username'])
         if not user:
             return
         if user.is_authorized and user.is_valid_password(data['password']):
